@@ -1,0 +1,5 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Infilink EMS Gateway 登入</title><link rel="stylesheet" href="/static/style.css" /></head>
+<body class="login-body"><div class="login-card"><div class="brand">Infilink EMS Gateway</div><h1>控制平台登入</h1><form method="post" action="/login" class="stack"><label>帳號<input type="text" name="username" required /></label><label>密碼<input type="password" name="password" required /></label>{% if error %}<div class="error-box">{{ error }}</div>{% endif %}<button type="submit" class="primary big">登入</button></form><div class="hint">預設帳號：admin / admin1234</div></div></body>
+</html>

@@ -1,0 +1,88 @@
+{
+  "gateway": {
+    "enabled": true,
+    "poll_interval_sec": 60,
+    "db_path": "data/runtime.db",
+    "loop_error_sleep_sec": 5,
+    "db_flush_batch": 200,
+    "auto_start_gateway": true,
+    "modbus_retry_count": 3,
+    "modbus_retry_delay_sec": 0.5,
+    "mqtt_publish_retry_count": 3,
+    "mqtt_publish_retry_delay_sec": 1,
+    "mqtt_reconnect_max_wait_sec": 15,
+    "watchdog_check_interval_sec": 5,
+    "worker_stale_factor": 3,
+    "stale_claim_reset_sec": 120
+  },
+  "mqtt": {
+    "broker": "mqtt-device.fetiot3p1.fetnet.net",
+    "port": 8884,
+    "topic": "/LHUEMS/v1/telemetry/LHUEMS_device",
+    "command_topic": "/LHUEMS/v1/command/LHUEMS_device",
+    "username": "Ihu_device",
+    "password": "cN7VfnPevfU5",
+    "use_tls": true,
+    "tls_insecure": true,
+    "keepalive": 60,
+    "connect_timeout_sec": 10,
+    "reconnect_min_delay_sec": 1,
+    "reconnect_max_delay_sec": 30
+  },
+  "security": {
+    "username": "admin",
+    "password": "admin1234",
+    "secret_key": "please_change_me",
+    "session_max_age_sec": 28800
+  },
+  "serial_ports": {
+    "/dev/ttyS3": {
+      "baudrate": 9600,
+      "bytesize": 8,
+      "parity": "N",
+      "stopbits": 1,
+      "timeout": 1
+    },
+    "/dev/ttyS7": {
+      "baudrate": 9600,
+      "bytesize": 8,
+      "parity": "N",
+      "stopbits": 1,
+      "timeout": 1
+    }
+  },
+  "access_tokens": {
+    "ac": {
+      "ac_01": "replace_token"
+    },
+    "meter3p": {
+      "meter_pm2_01": "replace_meter_token"
+    },
+    "heatpump": {}
+  },
+  "devices": {
+    "ac": [
+      {
+        "name": "ac_01",
+        "slave_id": 1,
+        "port": "/dev/ttyS3",
+        "reader_type": "ac_type_1"
+      }
+    ],
+    "meter3p": [
+      {
+        "name": "meter_pm2_01",
+        "slave_id": 2,
+        "port": "/dev/ttyS3",
+        "reader_type": "powermeter_2",
+        "cound": 0
+      }
+    ],
+    "heatpump": []
+  },
+  "system": {
+    "allow_reboot_from_web": false,
+    "site_name": "Infilink EMS Gateway 控制平台",
+    "config_updated_at": null
+  }
+}
